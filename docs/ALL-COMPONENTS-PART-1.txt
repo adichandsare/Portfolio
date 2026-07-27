@@ -1,0 +1,181 @@
+/*
+ * ALL COMPONENTS CODE - PREMIUM PORTFOLIO
+ * 
+ * This file contains all component code.
+ * After creating folders, split this into individual files.
+ * 
+ * SETUP INSTRUCTIONS:
+ * 1. Run setup-folders.bat
+ * 2. Create files from sections below
+ * 3. npm install
+ * 4. npm run dev
+ */
+
+// ============================================
+// FILE: src/main.jsx
+// ============================================
+
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+)
+
+// ============================================
+// FILE: src/index.css
+// ============================================
+
+/*
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #020617;
+  color: #F8FAFC;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F172A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #38BDF8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8B5CF6;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.3);
+  color: #F8FAFC;
+}
+
+@layer utilities {
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 8s ease infinite;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #38BDF8, #8B5CF6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+  }
+
+  .glow-border {
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.3), 0 0 40px rgba(139, 92, 246, 0.2);
+  }
+}
+*/
+
+// ============================================
+// FILE: src/App.jsx
+// ============================================
+
+import React, { useState, useEffect } from 'react'
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import About from './components/About'
+import Education from './components/Education'
+import Experience from './components/Experience'
+import Projects from './components/Projects'
+import Skills from './components/Skills'
+import Certifications from './components/Certifications'
+import Workshops from './components/Workshops'
+import Achievements from './components/Achievements'
+import ExtraCurricular from './components/ExtraCurricular'
+import Gallery from './components/Gallery'
+import Testimonials from './components/Testimonials'
+import Blog from './components/Blog'
+import Social from './components/Social'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
+import Loader from './components/Loader'
+import CustomCursor from './components/CustomCursor'
+import ScrollProgress from './components/ScrollProgress'
+import BackToTop from './components/BackToTop'
+import FloatingShapes from './components/FloatingShapes'
+
+function App() {
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    setTimeout(() => {
+      setLoading(false)
+    }, 2500)
+  }, [])
+
+  if (loading) {
+    return <Loader />
+  }
+
+  return (
+    <div className="relative">
+      <CustomCursor />
+      <ScrollProgress />
+      <FloatingShapes />
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <Education />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Certifications />
+        <Workshops />
+        <Achievements />
+        <ExtraCurricular />
+        <Gallery />
+        <Testimonials />
+        <Blog />
+        <Social />
+        <Contact />
+      </main>
+      <Footer />
+      <BackToTop />
+    </div>
+  )
+}
+
+export default App
+
+// ============================================
+// CONTINUE IN NEXT FILE...
+// Due to size limits, splitting into multiple files
+// ============================================
