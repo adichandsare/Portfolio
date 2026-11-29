@@ -27,14 +27,12 @@ const Navbar = () => {
     e.preventDefault()
     const element = document.querySelector(href)
     if (element) {
-      const offset = 80 // Height of navbar
-      const elementPosition = element.getBoundingClientRect().top
-      const offsetPosition = elementPosition + window.pageYOffset - offset
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      })
+      if (window.lenis) {
+        window.lenis.scrollTo(element, { offset: -80 })
+      } else {
+        const elementPosition = element.getBoundingClientRect().top + window.scrollY - 80
+        window.scrollTo({ top: elementPosition, behavior: 'smooth' })
+      }
     }
     setIsOpen(false)
   }
@@ -49,12 +47,15 @@ const Navbar = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
-          <motion.div
+          <motion.a
+            href="#hero"
+            onClick={(e) => scrollToSection(e, '#hero')}
+            aria-label="Aditya Chandsare — home"
             whileHover={{ scale: 1.05 }}
             className="text-2xl font-bold text-gradient cursor-pointer"
           >
-            Portfolio
-          </motion.div>
+            AC<span className="nav-mark">/</span>
+          </motion.a>
 
           <div className="hidden md:flex items-center gap-8">
             {navItems.map((item, index) => (
@@ -86,6 +87,8 @@ const Navbar = () => {
           <motion.button
             whileTap={{ scale: 0.9 }}
             onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isOpen}
             className="md:hidden text-text"
           >
             {isOpen ? <X size={28} /> : <Menu size={28} />}

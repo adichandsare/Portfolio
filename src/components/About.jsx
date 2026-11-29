@@ -89,13 +89,14 @@ export default function About() {
                 I believe in continuous learning, mentoring teams, Agile/Scrum methodologies, and creating impactful solutions that drive measurable business value and operational excellence.
               </p>
               <motion.a
-                href="/resume.pdf"
-                download
+                href="/resume-generator.html"
+                target="_blank"
+                rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="mt-8 inline-block px-6 py-3 bg-gradient-to-r from-cyan-500 to-purple-500 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-cyan-500/50 transition-all"
               >
-                Download Resume
+                Build / Download Resume
               </motion.a>
             </motion.div>
 

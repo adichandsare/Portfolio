@@ -1,11 +1,10 @@
 import React, { useState, useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { Send, Mail, Phone, MapPin, Loader } from 'lucide-react'
+import { Send, Mail, Phone, MapPin, Github, Linkedin } from 'lucide-react'
 
 export default function Contact() {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, amount: 0.2 })
-  const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [formData, setFormData] = useState({
     name: '',
@@ -19,12 +18,13 @@ export default function Contact() {
     setFormData((prev) => ({ ...prev, [name]: value }))
   }
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault()
-    setLoading(true)
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 2000))
-    setLoading(false)
+    const subject = encodeURIComponent(formData.subject)
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`,
+    )
+    window.location.href = `mailto:apchandsare@gmail.com?subject=${subject}&body=${body}`
     setSubmitted(true)
     setTimeout(() => {
       setSubmitted(false)
@@ -36,14 +36,14 @@ export default function Contact() {
     {
       icon: Mail,
       label: 'Email',
-      value: 'aditya.chandsare@example.com',
-      href: 'mailto:aditya.chandsare@example.com',
+      value: 'apchandsare@gmail.com',
+      href: 'mailto:apchandsare@gmail.com',
     },
     {
       icon: Phone,
       label: 'Phone',
-      value: '+91-XXXXXXXXXX',
-      href: 'tel:+91XXXXXXXXXX',
+      value: '+91 7709911505',
+      href: 'tel:+917709911505',
     },
     {
       icon: MapPin,
@@ -135,19 +135,33 @@ export default function Contact() {
                 </p>
                 <div className="flex gap-3">
                   {[
-                    { icon: '👨‍💻', label: 'GitHub' },
-                    { icon: '💼', label: 'LinkedIn' },
-                    { icon: '🐦', label: 'Twitter' },
-                    { icon: '📘', label: 'Facebook' },
+                    {
+                      icon: Github,
+                      label: 'GitHub',
+                      href: 'https://github.com/adichandsare',
+                    },
+                    {
+                      icon: Linkedin,
+                      label: 'LinkedIn',
+                      href: 'https://www.linkedin.com/in/aditya-chandsare-82ba061b2',
+                    },
+                    {
+                      icon: Mail,
+                      label: 'Email',
+                      href: 'mailto:apchandsare@gmail.com',
+                    },
                   ].map((social, i) => (
                     <motion.a
                       key={i}
-                      href="#"
+                      href={social.href}
+                      target={social.href.startsWith('http') ? '_blank' : undefined}
+                      rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      aria-label={social.label}
                       whileHover={{ scale: 1.2 }}
                       whileTap={{ scale: 0.9 }}
-                      className="text-2xl p-2 hover:bg-cyan-500/10 rounded-lg transition-colors"
+                      className="p-2 hover:bg-cyan-500/10 rounded-lg transition-colors text-cyan-400"
                     >
-                      {social.icon}
+                      <social.icon size={22} />
                     </motion.a>
                   ))}
                 </div>
@@ -173,8 +187,7 @@ export default function Contact() {
                     Thank You!
                   </h3>
                   <p className="text-gray-400">
-                    Your message has been sent successfully. I'll get back to you
-                    soon!
+                    Your email app should open with your message ready to send.
                   </p>
                 </motion.div>
               ) : (
@@ -246,23 +259,13 @@ export default function Contact() {
                   {/* Submit Button */}
                   <motion.button
                     variants={itemVariants}
-                    whileHover={{ scale: loading ? 1 : 1.05 }}
+                    whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     type="submit"
-                    disabled={loading}
-                    className="w-full py-3 bg-gradient-to-r from-cyan-500 to-purple-500 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-cyan-500/50 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                    className="w-full py-3 bg-gradient-to-r from-cyan-500 to-purple-500 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-cyan-500/50 transition-all flex items-center justify-center gap-2"
                   >
-                    {loading ? (
-                      <>
-                        <Loader className="w-5 h-5 animate-spin" />
-                        Sending...
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-5 h-5" />
-                        Send Message
-                      </>
-                    )}
+                    <Send className="w-5 h-5" />
+                    Open email draft
                   </motion.button>
                 </form>
               )}

@@ -163,13 +163,14 @@ export default function Social() {
             <p className="text-gray-400 mb-6 text-lg">
               I'm always interested in hearing about new projects and opportunities.
             </p>
-            <motion.button
+            <motion.a
+              href="#contact"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="px-8 py-3 bg-gradient-to-r from-cyan-500 to-purple-500 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-cyan-500/50 transition-all"
+              className="inline-flex px-8 py-3 bg-gradient-to-r from-cyan-500 to-purple-500 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-cyan-500/50 transition-all"
             >
               Get In Touch
-            </motion.button>
+            </motion.a>
           </motion.div>
         </motion.div>
       </div>

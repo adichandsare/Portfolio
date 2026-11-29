@@ -8,7 +8,11 @@ export default function Footer() {
   const inView = useInView(ref, { once: true, amount: 0.3 })
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (window.lenis) {
+      window.lenis.scrollTo(0)
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
   }
 
   const links = [
@@ -23,7 +27,7 @@ export default function Footer() {
     { icon: Linkedin, url: 'https://www.linkedin.com/in/aditya-chandsare-82ba061b2', label: 'LinkedIn' },
     { icon: Github, url: 'https://github.com/adichandsare', label: 'GitHub' },
     { icon: Twitter, url: 'https://twitter.com/adichandsare', label: 'Twitter' },
-    { icon: Mail, url: 'mailto:aditya.chandsare@example.com', label: 'Email' },
+    { icon: Mail, url: 'mailto:apchandsare@gmail.com', label: 'Email' },
   ]
 
   const containerVariants = {
