@@ -73,7 +73,7 @@ Open `resume-generator.html` and replace:
 
 **Line 47:**
 ```html
-+91-XXXXXXXXXX | apchandsare@gmail.com
++91-7709911505 | apchandsare@gmail.com
 ```
 👉 Add your real **phone number** and **email**
 
